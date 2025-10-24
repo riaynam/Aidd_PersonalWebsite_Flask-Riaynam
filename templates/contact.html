@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Rithu Aynampudi — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}"/>
+  <script defer src="{{ url_for('static', filename='script.js') }}"></script>
+</head>
+<body>
+<header class="navbar">
+  <div class="container nav-inner">
+    <a class="brand" href="{{ url_for('home') }}">Rithu Aynampudi</a>
+    <nav class="links" aria-label="Primary">
+      <a href="{{ url_for('home') }}">Home</a>
+      <a href="{{ url_for('about') }}">About</a>
+      <a href="{{ url_for('projects') }}">Projects</a>
+      <a href="{{ url_for('home') }}">Leadership</a>
+      <a href="{{ url_for('home') }}">Resume</a>
+      <a href="{{ url_for('contact') }}">Contact</a>
+    </nav>
+  </div>
+</header>
+<main class="container page">
+  <h1 class="page-title">Contact</h1>
+  <section class="grid-2">
+    <div class="card" aria-labelledby="reach-title">
+      <h2 id="reach-title">Reach Out</h2>
+      <p><strong>Email:</strong> <a href="mailto:riaynam@iu.edu">riaynam@iu.edu</a></p>
+      <p><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/rithuayn/" target="_blank" rel="noopener">linkedin.com/in/rithuayn</a></p>
+      <p><strong>GitHub:</strong> <a href="https://github.com/rithuayn" target="_blank" rel="noopener">github.com/rithuayn</a></p>
+    </div>
+
+    <form class="card form" id="contact-form" method="post" action="{{ url_for('contact') }}" novalidate>
+      <h2>Add a Project</h2>
+
+      <label for="title"><span>Title</span>
+        <input id="title" name="title" type="text" required aria-required="true"/>
+      </label>
+
+      <label for="description"><span>Description</span>
+        <textarea id="description" name="description" rows="4"></textarea>
+      </label>
+
+      <label for="imageFileName"><span>Image File Name</span>
+        <input id="imageFileName" name="imageFileName" type="text" placeholder="example.jpg" />
+        <small class="muted">Place your image file in <code>static/images/</code> (drag & drop) and enter its filename here.</small>
+      </label>
+
+      <div id="form-errors" class="form-errors" role="alert" aria-live="polite"></div>
+
+      <button class="btn primary" type="submit">Add Project</button>
+      <p class="muted small">After adding a project you'll be redirected to the Projects page to view it.</p>
+    </form>
+  </section>
+</main>
+<footer class="footer">
+  <div class="container">
+    <p>© <span id="year"></span> Rithu Aynampudi · <a href="mailto:riaynam@iu.edu">riaynam@iu.edu</a> · 
+      <a href="https://www.linkedin.com/in/rithuayn/" target="_blank" rel="noopener">LinkedIn</a> ·
+      <a href="https://github.com/rithuayn" target="_blank" rel="noopener">GitHub</a>
+    </p>
+  </div>
+</footer>
+</body>
+</html>

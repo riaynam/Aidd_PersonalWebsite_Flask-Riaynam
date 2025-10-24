@@ -1,0 +1,13 @@
+# Virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# SQLite database file
+projects.db
+
+# IDE/editor files
+.vscode/
+.idea/
